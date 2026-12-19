@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c0f1e">
+<title>Cerebro</title>
+<link rel="manifest" href="manifest.json?v=3f8d1f25">
+<link rel="icon" href="icone-192.png?v=36d5abce">
+<link rel="apple-touch-icon" href="icone-192.png?v=36d5abce">
+<link rel="stylesheet" href="estilo.css?v=45d53857">
+<link rel="stylesheet" href="celular.css?v=e822e8df">
+<script src="notas.js?v=a0bdea6f" defer></script>
+<script src="github.js?v=2e3a283f" defer></script>
+<script src="app.js?v=a5b61fc3" defer></script>
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="#/">Cerebro</a>
+  <button id="sair" type="button" hidden>Sair</button>
+  <nav aria-label="Principal">
+    <a href="#/">Palácio</a>
+    <a href="#/tempo">Linha do tempo</a>
+    <a href="#/inbox">Inbox</a>
+  </nav>
+  <form id="busca" role="search">
+    <input type="search" name="q" placeholder="Buscar nas notas" aria-label="Buscar nas notas" autocomplete="off">
+  </form>
+  <p id="aviso" role="status"></p>
+</header>
+<main id="tela" tabindex="-1"><p>Abrindo o Cerebro…</p></main>
+</body>
+</html>

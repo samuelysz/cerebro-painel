@@ -1,0 +1,25 @@
+/* Só o que muda no celular. O resto vem de estilo.css. */
+#sair { padding: .3rem .8rem; font-size: .9rem; color: var(--apoio); }
+.caminho { display: none; } /* pasta do PC: sem uso no celular */
+#aviso:empty { display: none; }
+#entrar { max-width: 26rem; margin: 0 auto; }
+#entrar label { display: block; margin: 1.5rem 0 .4rem; }
+#entrar input { min-height: 3rem; }
+#entrar button { width: 100%; min-height: 3rem; background: var(--lampada); border-color: var(--lampada); color: #1d1608; font-weight: 600; }
+#entrar button:disabled { opacity: .6; }
+.erro { color: #ffb4a8; min-height: 1.6em; margin: .5rem 0; }
+/* Sem chave não há o que navegar nem buscar. */
+body:has(#entrar) nav, body:has(#entrar) #busca, body:has(#entrar) #aviso { display: none; }
+
+@media (max-width: 40rem) {
+  .topo { gap: .6rem 1rem; padding-block: .8rem; }
+  #sair { margin-left: auto; }
+  nav { flex-basis: 100%; justify-content: space-between; gap: .5rem; }
+  nav a { padding: .6rem 0; }
+  #busca input { font-size: 16px; min-height: 2.75rem; }
+  #aviso { margin: 0; }
+  main { padding-top: 1.75rem; }
+  h1 { font-size: 1.9rem; }
+  .vistas, .vistas a { flex: 1; text-align: center; }
+  .vistas a { padding-block: .65rem; }
+}
