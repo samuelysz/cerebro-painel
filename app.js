@@ -309,6 +309,7 @@ const perdido = () => ["Não encontrado", '<h1>Esta nota não está aqui</h1><p>
 
 const ROTAS = { "": fachada, dentro: planta, sala, tempo, inbox, nota, busca };
 let pedido = 0;
+let naTela = ""; // evita redesenhar, e repetir a animação, quando nada mudou
 let vista = "#/"; // por onde a pessoa entrou: por fora ou por dentro
 
 async function abrir(aoNavegar) {
@@ -318,7 +319,7 @@ async function abrir(aoNavegar) {
     if (meu !== pedido) return;
     cerebro = dados;
   } catch (erro) {
-    if (meu === pedido) tela.innerHTML = fonte.falhou(erro);
+    if (meu === pedido) tela.innerHTML = naTela = fonte.falhou(erro);
     return;
   }
   const [, rota = "", resto = ""] = location.hash.match(/^#\/([^/]*)\/?(.*)$/) || [];
@@ -327,7 +328,7 @@ async function abrir(aoNavegar) {
   if (rota === "" || rota === "dentro") vista = `#/${rota}`;
   const [titulo, html] = (Object.hasOwn(ROTAS, rota) ? ROTAS[rota] : perdido)(valor);
   document.title = `${titulo} · Cerebro`;
-  tela.innerHTML = html;
+  if (aoNavegar || html !== naTela) tela.innerHTML = naTela = html;
   if (rota !== "busca") campoBusca.value = "";
   else if (document.activeElement !== campoBusca) campoBusca.value = valor;
   for (const a of document.querySelectorAll("nav a")) {
